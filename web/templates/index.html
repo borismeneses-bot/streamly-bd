@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Streamly — Inicio{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Destacado esta semana</div>
+    <h1 class="hero-title" id="hero-title">Cargando catálogo…</h1>
+    <p class="hero-desc" id="hero-desc"></p>
+    <div>
+      <button class="btn btn-primary">▶ Reproducir</button>
+      <button class="btn btn-secondary">+ Mi lista</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">Tendencias en Streamly</div>
+  <div class="row-scroll" id="row-ranking"></div>
+</section>
+
+<section class="section">
+  <div class="section-title">Catálogo completo</div>
+  <div class="row-scroll" id="row-catalogo"></div>
+</section>
+
+<section class="section">
+  <div class="section-title">Planes disponibles</div>
+  <div class="row-scroll" id="row-planes"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

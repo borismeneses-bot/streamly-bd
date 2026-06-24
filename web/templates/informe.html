@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Streamly — Informe del proyecto{% endblock %}
+
+{% block content %}
+<div class="doc-section">
+  <h1>Informe del proyecto</h1>
+  <p>
+    Resumen navegable del informe final de base de datos. El documento
+    completo en formato Word (APA) incluye introducción, requerimientos,
+    modelo entidad-relación, modelo relacional, normalización y conclusiones.
+  </p>
+
+  <h2>1. Introducción y objetivo</h2>
+  <p>
+    Streamly es un sistema de base de datos relacional inspirado en el
+    funcionamiento de una plataforma de streaming de video bajo demanda.
+    El objetivo es modelar la estructura lógica de los datos que soportan
+    el registro de clientes, la gestión de planes de suscripción, el
+    catálogo de contenido audiovisual y el seguimiento del consumo de cada
+    usuario, aplicando normalización hasta la Tercera Forma Normal (3FN).
+  </p>
+
+  <h2>2. Entidades del modelo (10 tablas)</h2>
+  <table class="tabla-bd">
+    <tr><th>#</th><th>Entidad</th><th>Descripción</th></tr>
+    <tr><td>1</td><td>CLIENTE</td><td>Usuarios registrados en la plataforma.</td></tr>
+    <tr><td>2</td><td>PLAN</td><td>Catálogo de planes de suscripción (Básico, Estándar, Premium).</td></tr>
+    <tr><td>3</td><td>ADMINISTRADOR</td><td>Personal interno que gestiona el catálogo de contenido.</td></tr>
+    <tr><td>4</td><td>CATEGORIA</td><td>Catálogo de géneros del contenido.</td></tr>
+    <tr><td>5</td><td>CONTENIDO</td><td>Películas, series y documentales disponibles.</td></tr>
+    <tr><td>6</td><td>SUSCRIPCION</td><td>Relación entre un cliente y el plan que contrató.</td></tr>
+    <tr><td>7</td><td>HISTORIAL</td><td>Registro de qué contenido vio cada cliente y su progreso.</td></tr>
+    <tr><td>8</td><td>CONTENIDO_CATEGORIA</td><td>Tabla puente N:M entre contenido y categoría.</td></tr>
+    <tr><td>9</td><td>DISPOSITIVO</td><td>Dispositivos vinculados a la cuenta de un cliente.</td></tr>
+    <tr><td>10</td><td>PAGO</td><td>Cobros realizados por cada suscripción.</td></tr>
+  </table>
+
+  <h2>3. Normalización</h2>
+  <p>
+    Todas las tablas cumplen 1FN (atributos atómicos, sin listas repetidas),
+    2FN (sin dependencias parciales, ya que todas las claves primarias son
+    simples o se usan tablas puente para las relaciones N:M) y 3FN (sin
+    dependencias transitivas: por ejemplo, el precio del plan vive solo en
+    PLAN y no se repite en cada SUSCRIPCION).
+  </p>
+
+  <h2>4. Documento completo</h2>
+  <p>
+    El informe completo en Word (formato APA) está disponible en el
+    repositorio del proyecto, dentro de la carpeta <code>docs/</code>, junto
+    con los scripts SQL en <code>sql/</code>.
+  </p>
+</div>
+{% endblock %}

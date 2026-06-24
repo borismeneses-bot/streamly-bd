@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Streamly — Diagrama ER{% endblock %}
+
+{% block content %}
+<div class="doc-section">
+  <h1>Diagrama Entidad-Relación</h1>
+  <p>
+    Modelo de datos de Streamly, plataforma de streaming de contenido digital.
+    El diagrama muestra las 10 entidades del sistema, sus atributos, claves
+    primarias (PK), claves foráneas (FK) y la cardinalidad de cada relación.
+  </p>
+
+  <img class="diagrama-img" src="{{ url_for('static', filename='img/diagrama_er.png') }}"
+       alt="Diagrama entidad-relación de Streamly con las 10 entidades">
+
+  <p>
+    Diagrama actualizado con las <strong>10 entidades completas</strong> del
+    modelo, incluyendo <strong>PAGO</strong> (cobros por suscripción) y
+    <strong>DISPOSITIVO</strong> (equipos vinculados a la cuenta de cada
+    cliente).
+  </p>
+
+  <h2>Resumen de relaciones</h2>
+  <table class="tabla-bd">
+    <tr><th>Relación</th><th>Cardinalidad</th><th>Descripción</th></tr>
+    <tr><td>CLIENTE — SUSCRIPCION</td><td>1:N</td><td>Un cliente puede tener varias suscripciones a lo largo del tiempo.</td></tr>
+    <tr><td>PLAN — SUSCRIPCION</td><td>1:N</td><td>Un plan puede estar asociado a muchas suscripciones.</td></tr>
+    <tr><td>SUSCRIPCION — PAGO</td><td>1:N</td><td>Una suscripción genera varios pagos (uno por cada ciclo de cobro).</td></tr>
+    <tr><td>CLIENTE — DISPOSITIVO</td><td>1:N</td><td>Un cliente puede vincular varios dispositivos a su cuenta.</td></tr>
+    <tr><td>CLIENTE — HISTORIAL — CONTENIDO</td><td>N:M</td><td>Un cliente ve muchos contenidos, y cada contenido es visto por muchos clientes.</td></tr>
+    <tr><td>CONTENIDO — CONTENIDO_CATEGORIA — CATEGORIA</td><td>N:M</td><td>Un contenido puede pertenecer a varias categorías, y cada categoría agrupa varios contenidos.</td></tr>
+    <tr><td>ADMINISTRADOR — CONTENIDO</td><td>1:N</td><td>Un administrador gestiona/registra muchos contenidos.</td></tr>
+  </table>
+</div>
+{% endblock %}

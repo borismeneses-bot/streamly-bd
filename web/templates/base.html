@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Streamly{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">STREAMLY</div>
+    <nav>
+      <a href="/" class="{{ 'active' if request.path == '/' else '' }}">Inicio</a>
+      <a href="/informe" class="{{ 'active' if request.path == '/informe' else '' }}">Informe</a>
+      <a href="/diagrama" class="{{ 'active' if request.path == '/diagrama' else '' }}">Diagrama ER</a>
+      <a href="/cliente/1">Mi cuenta</a>
+    </nav>
+    <div class="profile-pill">R</div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer>
+    Proyecto académico — Base de Datos · TECSUP Arequipa · Datos servidos en vivo desde Oracle
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

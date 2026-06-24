@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Streamly — Mi cuenta{% endblock %}
+
+{% block content %}
+<div class="doc-section">
+  <h1>Mi cuenta</h1>
+
+  <h2>Suscripción</h2>
+  <div id="bloque-suscripcion"><p>Cargando…</p></div>
+
+  <h2>Dispositivos vinculados</h2>
+  <div id="bloque-dispositivos"><p>Cargando…</p></div>
+
+  <h2>Seguir viendo</h2>
+  <div id="bloque-historial"><p>Cargando…</p></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const idCliente = {{ id_cliente }};
+
+async function getJSON(url) {
+  const res = await fetch(url);
+  return res.json();
+}
+
+async function cargarSuscripcion() {
+  const data = await getJSON(`/api/cliente/${idCliente}/suscripcion`);
+  const box = document.getElementById("bloque-suscripcion");
+  if (!data.length) { box.innerHTML = "<p>Este cliente no tiene suscripciones registradas.</p>"; return; }
+  box.innerHTML = data.map(s => `
+    <p><strong>${s.nombres} ${s.apellidos}</strong> — Plan ${s.nombre_plan} (S/ ${s.precio.toFixed(2)}/mes)<br>
+    Estado: ${s.estado_suscripcion} · Desde ${s.fecha_inicio}${s.fecha_fin ? " hasta " + s.fecha_fin : ""}</p>
+  `).join("");
+}
+
+async function cargarDispositivos() {
+  const data = await getJSON(`/api/cliente/${idCliente}/dispositivos`);
+  const box = document.getElementById("bloque-dispositivos");
+  if (!data.length) { box.innerHTML = "<p>No hay dispositivos vinculados.</p>"; return; }
+  box.innerHTML = "<ul>" + data.map(d => `<li>${d.tipo_dispositivo} — ${d.nombre_dispositivo || "sin nombre"}</li>`).join("") + "</ul>";
+}
+
+async function cargarHistorial() {
+  const data = await getJSON(`/api/cliente/${idCliente}/historial`);
+  const box = document.getElementById("bloque-historial");
+  if (!data.length) { box.innerHTML = "<p>Aún no hay historial de visualización.</p>"; return; }
+  box.innerHTML = data.map(h => `
+    <p>${h.titulo} — ${h.porcentaje_visto}% visto (${h.progreso}/${h.duracion} min)</p>
+  `).join("");
+}
+
+cargarSuscripcion();
+cargarDispositivos();
+cargarHistorial();
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+# Entornos virtuales y dependencias
+venv/
+__pycache__/
+*.pyc
+
+# Credenciales (NUNCA subir esto)
+.env
+web/wallet/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de logs
+*.log
